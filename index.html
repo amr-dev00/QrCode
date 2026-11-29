@@ -30,6 +30,8 @@
   .pay{display:flex;gap:14px;align-items:center}
   .badge{flex:0 0 48px;height:48px;border-radius:12px;display:grid;place-items:center;
     color:#fff;font-weight:700;font-size:.8rem;text-align:center;line-height:1.1}
+  .mlogo{flex:0 0 76px;width:76px;height:52px;object-fit:contain;border-radius:12px;
+    border:1px solid #e3eaee;background:#fff;padding:4px}
   .info{flex:1;min-width:0}
   .info h2{margin:0 0 2px;font-size:1.05rem}
   .val{font-size:1.15rem;font-weight:700;direction:ltr;text-align:right;
@@ -93,12 +95,9 @@
 // value: your number / InstaPay address. Leave "" and the card says "ask the cashier".
 // link:  InstaPay payment link from the app (Share → payment link). "" hides the Open button.
 const METHODS = [
-  { title:"InstaPay", short:"Insta<br>Pay", color:"#5b2d90",
-    value:"", link:"",
+  { title:"InstaPay", img:"instapayLogo.webp", short:"Insta<br>Pay", color:"#5b2d90",
+    value:"alaataw@instapay", link:"https://ipn.eg/S/alaataw/instapay/1ZCD2S",
     note:"حوّل على عنوان InstaPay أو افتح الرابط" },
-  { title:"Vodafone Cash", short:"VF<br>Cash", color:"#e60000",
-    value:"", link:"",
-    note:"تحويل لمحفظة فودافون كاش" },
 ];
 /* =============================================================== */
 
@@ -116,7 +115,8 @@ for (const m of METHODS) {
   const card = document.createElement("section");
   card.className = "card pay";
   card.innerHTML = `
-    <div class="badge" style="background:${m.color}">${m.short}</div>
+    ${m.img ? `<img class="mlogo" src="${m.img}" alt="">`
+            : `<div class="badge" style="background:${m.color}">${m.short}</div>`}
     <div class="info"><h2></h2><div class="val"></div><div class="note"></div></div>
     <div class="actions"></div>`;
   card.querySelector("h2").textContent = m.title;
